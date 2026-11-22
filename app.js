@@ -1,5 +1,4 @@
-// URL base de tu API en Node.js y Express (Asegúrate de que coincida con el puerto de tu backend)
-const API_URL = 'http://localhost:5000/api';
+const API_URL = '/api';
 
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof lucide !== 'undefined') {

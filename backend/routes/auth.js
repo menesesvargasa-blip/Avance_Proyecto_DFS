@@ -3,33 +3,47 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
+const { validateRegister, validateLogin } = require('../middleware/validate');
 
-// Registro de Usuario
-router.post('/register', async (req, res) => {
+// Registro de Usuario (siempre crea rol 'user' por seguridad)
+router.post('/register', validateRegister, async (req, res, next) => {
     const { name, email, password } = req.body;
     try {
-        const [existing] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+        const normalizedEmail = email.trim().toLowerCase();
+        const [existing] = await db.query('SELECT id FROM users WHERE email = ?', [normalizedEmail]);
+
         if (existing.length > 0) {
             return res.status(400).json({ message: 'El correo ya está registrado' });
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
+        const defaultRole = 'user';
+
         const [result] = await db.query(
-            'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
-            [name, email, hashedPassword]
+            'INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
+            [name.trim(), normalizedEmail, hashedPassword, defaultRole]
         );
 
-        res.status(201).json({ message: 'Usuario registrado con éxito', userId: result.insertId });
+        res.status(201).json({
+            message: 'Usuario registrado con éxito',
+            userId: result.insertId,
+            role: defaultRole
+        });
     } catch (error) {
-        res.status(500).json({ message: 'Error en el servidor', error: error.message });
+        next(error);
     }
 });
 
 // Login de Usuario
-router.post('/login', async (req, res) => {
+router.post('/login', validateLogin, async (req, res, next) => {
     const { email, password } = req.body;
     try {
-        const [users] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+        const normalizedEmail = email.trim().toLowerCase();
+        const [users] = await db.query(
+            'SELECT id, name, email, password, role FROM users WHERE email = ?',
+            [normalizedEmail]
+        );
+
         if (users.length === 0) {
             return res.status(404).json({ message: 'Usuario no encontrado' });
         }
@@ -40,20 +54,24 @@ router.post('/login', async (req, res) => {
             return res.status(401).json({ message: 'Contraseña incorrecta' });
         }
 
-        // Generar Token JWT
         const token = jwt.sign(
-            { id: user.id, email: user.email, name: user.name },
+            { id: user.id, email: user.email, name: user.name, role: user.role },
             process.env.JWT_SECRET,
-            { expiresIn: process.env.JWT_EXPIRES_IN }
+            { expiresIn: process.env.JWT_EXPIRES_IN || '1d' }
         );
 
         res.json({
             message: 'Inicio de sesión exitoso',
             token,
-            user: { id: user.id, name: user.name, email: user.email }
+            user: {
+                id: user.id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
         });
     } catch (error) {
-        res.status(500).json({ message: 'Error en el servidor', error: error.message });
+        next(error);
     }
 });
 
