@@ -1,278 +1,234 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Gestión de Contactos</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Iconos Lucide para la interfaz -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Contactos</title>
+    <link rel="stylesheet" href="style.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-
-    <!-- 1. PANTALLA DE LOGIN -->
-    <div id="loginSection" class="screen active">
-        <div class="login-card">
-            <div class="brand-header">
-                <div class="icon-circle">
-                    <i data-lucide="contact-2"></i>
-                </div>
-                <h2>ContactHub</h2>
-                <p>Ingresa para administrar tu lista de contactos</p>
-            </div>
-
-            <form id="loginForm" class="form-layout">
-                <div class="input-group">
+    <!-- SECCIÓN LOGIN -->
+    <section id="loginSection" class="auth-section">
+        <div class="auth-card">
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
                     <label for="loginEmail">Correo electrónico</label>
-                    <div class="input-wrapper">
-                        <i data-lucide="mail"></i>
-                        <input type="email" id="loginEmail" placeholder="usuario@ejemplo.com" required>
-                    </div>
+                    <input type="email" id="loginEmail" required placeholder="correo@ejemplo.com" />
                 </div>
-
-                <div class="input-group">
+                <div class="form-group">
                     <label for="loginPassword">Contraseña</label>
-                    <div class="input-wrapper">
-                        <i data-lucide="lock"></i>
-                        <input type="password" id="loginPassword" placeholder="••••••••" required>
-                    </div>
+                    <input type="password" id="loginPassword" required placeholder="••••••••" />
                 </div>
-
-                <div class="form-actions">
-                    <label class="checkbox-label">
-                        <input type="checkbox" checked>
-                        <span>Recordarme</span>
-                    </label>
-                    <a href="#" class="link-text">¿Olvidaste tu contraseña?</a>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-full">
-                    <span>Iniciar Sesión</span>
-                    <i data-lucide="arrow-right"></i>
-                </button>
-
-                <div class="text-center" style="margin-top: 15px; font-size: 0.85rem; text-align: center;">
-                    <span>¿No tienes una cuenta? </span>
-                    <a href="#" id="showRegisterLink" class="link-text">Regístrate aquí</a>
-                </div>
+                <button type="submit" class="btn btn-primary btn-full">Entrar</button>
             </form>
+            <p class="auth-switch">
+                ¿No tienes cuenta? <a href="#register" id="showRegisterLink">Regístrate aquí</a>
+            </p>
         </div>
-    </div>
+    </section>
 
-    <!-- 2. PANTALLA DE REGISTRO -->
-    <div id="registerSection" class="screen">
-        <div class="login-card">
-            <div class="brand-header">
-                <div class="icon-circle">
-                    <i data-lucide="user-plus"></i>
-                </div>
-                <h2>Crear Cuenta</h2>
-                <p>Regístrate para empezar a gestionar tus contactos</p>
-            </div>
-
-            <form id="registerForm" class="form-layout">
-                <div class="input-group">
+    <!-- SECCIÓN REGISTRO -->
+    <section id="registerSection" class="auth-section">
+        <div class="auth-card">
+            <h2>Crear Cuenta</h2>
+            <form id="registerForm">
+                <div class="form-group">
                     <label for="regName">Nombre completo</label>
-                    <div class="input-wrapper">
-                        <i data-lucide="user"></i>
-                        <input type="text" id="regName" placeholder="Tu Nombre" required>
-                    </div>
+                    <input type="text" id="regName" required placeholder="Tu nombre" />
                 </div>
-
-                <div class="input-group">
+                <div class="form-group">
+                    <label for="regApellidoPaterno">Apellido paterno</label>
+                    <input type="text" id="regApellidoPaterno" required placeholder="Tu apellido paterno" />
+                </div>
+                <div class="form-group">
+                    <label for="regApellidoMaterno">Apellido materno</label>
+                    <input type="text" id="regApellidoMaterno" placeholder="Tu apellido materno" />
+                </div>
+                <div class="form-group">
                     <label for="regEmail">Correo electrónico</label>
-                    <div class="input-wrapper">
-                        <i data-lucide="mail"></i>
-                        <input type="email" id="regEmail" placeholder="usuario@ejemplo.com" required>
-                    </div>
+                    <input type="email" id="regEmail" required placeholder="correo@ejemplo.com" />
                 </div>
-
-                <div class="input-group">
+                <div class="form-group">
                     <label for="regPassword">Contraseña</label>
-                    <div class="input-wrapper">
-                        <i data-lucide="lock"></i>
-                        <input type="password" id="regPassword" placeholder="••••••••" required>
-                    </div>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres" />
                 </div>
-
-                <button type="submit" class="btn btn-primary btn-full">
-                    <span>Registrarse</span>
-                    <i data-lucide="arrow-right"></i>
-                </button>
-
-                <div class="text-center" style="margin-top: 15px; font-size: 0.85rem; text-align: center;">
-                    <span>¿Ya tienes una cuenta? </span>
-                    <a href="#" id="showLoginLink" class="link-text">Inicia sesión</a>
-                </div>
+                <button type="submit" class="btn btn-primary btn-full">Registrarse</button>
             </form>
+            <p class="auth-switch">
+                ¿Ya tienes cuenta? <a href="#login" id="showLoginLink">Inicia sesión</a>
+            </p>
         </div>
-    </div>
+    </section>
 
-    <!-- 3. PANTALLA DEL DASHBOARD / CONTACTOS -->
-    <div id="dashboardSection" class="screen">
-        <!-- Navegación Superior -->
-        <header class="navbar">
-            <div class="nav-brand">
-                <i data-lucide="contact-2"></i>
-                <span>ContactHub</span>
+    <!-- SECCIÓN DASHBOARD -->
+    <section id="dashboardSection" class="dashboard-section">
+        <header class="topbar">
+            <div class="user-info">
+                <div id="userAvatar" class="user-avatar">U</div>
+                <div>
+                    <strong id="userName">Usuario</strong>
+                    <span id="userRoleBadge" class="badge badge-tag">USER</span>
+                </div>
             </div>
-            <div class="user-profile">
-                <div class="avatar" id="userAvatar">A</div>
-                <span id="userName">Administrador</span>
-                <button id="logoutBtn" class="btn btn-icon btn-ghost" title="Cerrar sesión">
-                    <i data-lucide="log-out"></i>
+
+            <div class="topbar-actions">
+                <label id="adminScopeContainer" class="admin-scope" style="display: none;">
+                    <input type="checkbox" id="adminScopeToggle" />
+                    <span>Ver todos (Admin)</span>
+                </label>
+                <button type="button" id="addContactBtn" class="btn btn-primary">
+                    <i data-lucide="plus"></i> Nuevo Contacto
+                </button>
+                <button type="button" id="logoutBtn" class="btn btn-secondary">
+                    <i data-lucide="log-out"></i> Cerrar sesión
                 </button>
             </div>
         </header>
 
-        <!-- Contenido Principal -->
-        <main class="main-container">
-            <!-- Tarjetas de Métricas -->
-            <section class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-icon bg-blue"><i data-lucide="users"></i></div>
-                    <div class="stat-info">
-                        <h3>Total Contactos</h3>
-                        <p id="totalCount">0</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon bg-amber"><i data-lucide="star"></i></div>
-                    <div class="stat-info">
-                        <h3>Favoritos</h3>
-                        <p id="favCount">0</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon bg-emerald"><i data-lucide="briefcase"></i></div>
-                    <div class="stat-info">
-                        <h3>Trabajo / Clientes</h3>
-                        <p id="workCount">0</p>
-                    </div>
-                </div>
-            </section>
+        <main class="container">
+            <p id="adminSummaryText" class="admin-summary"></p>
 
-            <!-- Barra de Controles y Búsqueda -->
-            <section class="controls-card">
-                <div class="search-box">
-                    <i data-lucide="search"></i>
-                    <input type="text" id="searchInput" placeholder="Buscar por nombre, correo o teléfono...">
+            <!-- ESTADÍSTICAS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total contactos</span>
+                    <strong id="totalCount">0</strong>
                 </div>
-                <div class="filter-actions">
-                    <select id="categoryFilter" class="select-input">
-                        <option value="all">Todas las categorías</option>
-                        <option value="Trabajo">Trabajo</option>
-                        <option value="Personal">Personal</option>
-                        <option value="Familia">Familia</option>
-                        <option value="Cliente">Cliente</option>
-                    </select>
-                    <button id="addContactBtn" class="btn btn-primary">
-                        <i data-lucide="plus"></i>
-                        <span>Nuevo Contacto</span>
-                    </button>
+                <div class="stat-card">
+                    <span>Favoritos</span>
+                    <strong id="favCount">0</strong>
                 </div>
-            </section>
+                <div class="stat-card">
+                    <span>Trabajo / Cliente</span>
+                    <strong id="workCount">0</strong>
+                </div>
+            </div>
 
-            <!-- Tabla de Contactos -->
-            <section class="table-card">
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Contacto</th>
-                                <th>Teléfono</th>
-                                <th>Categoría</th>
-                                <th>Estado</th>
-                                <th class="text-right">Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody id="contactsTableBody">
-                            <!-- Los contactos se cargarán dinámicamente con JS -->
-                        </tbody>
-                    </table>
-                </div>
-                <!-- Vista Vacía -->
+            <!-- FILTROS -->
+            <div class="filters-bar">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre, correo o teléfono..." />
+                <select id="categoryFilter">
+                    <option value="all">Todas las categorías</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Trabajo">Trabajo</option>
+                    <option value="Cliente">Cliente</option>
+                    <option value="Familia">Familia</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <!-- TABLA DE CONTACTOS -->
+            <div class="table-wrapper">
+                <table class="contacts-table">
+                    <thead>
+                        <tr>
+                            <th>Contacto</th>
+                            <th>Teléfono</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                            <th class="text-right">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactsTableBody"></tbody>
+                </table>
                 <div id="emptyState" class="empty-state hidden">
-                    <i data-lucide="users-round"></i>
-                    <h3>No se encontraron contactos</h3>
-                    <p>Intenta cambiar los términos de búsqueda o agrega un nuevo contacto.</p>
+                    No se encontraron contactos con los criterios actuales.
                 </div>
-            </section>
-        </main>
-    </div>
+            </div>
 
-    <!-- MODAL DE CONTACTO (CREAR / EDITAR) -->
+            <!-- PAGINACIÓN -->
+            <div id="paginationBar" class="pagination-bar">
+                <button type="button" id="prevPageBtn" class="btn btn-secondary">Anterior</button>
+                <span id="pageInfo">Página 1 de 1 (0 contactos)</span>
+                <button type="button" id="nextPageBtn" class="btn btn-secondary">Siguiente</button>
+            </div>
+
+            <!-- API EXTERNA: CONVERSIÓN DE MONEDA -->
+            <div id="currencyBox" class="currency-box">
+                <strong>Conversor de moneda:</strong>
+                <input type="number" id="currencyAmount" value="100" min="0.01" step="0.01" />
+                <select id="currencyFrom">
+                    <option value="USD" selected>USD</option>
+                    <option value="MXN">MXN</option>
+                    <option value="EUR">EUR</option>
+                </select>
+                <span>a</span>
+                <select id="currencyTo">
+                    <option value="MXN" selected>MXN</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                </select>
+                <button type="button" id="convertCurrencyBtn" class="btn btn-primary">Convertir</button>
+                <span id="currencyResult" class="currency-result"></span>
+            </div>
+        </main>
+    </section>
+
+    <!-- MODAL CREAR / EDITAR CONTACTO -->
     <div id="contactModal" class="modal-backdrop">
         <div class="modal-card">
             <div class="modal-header">
                 <h3 id="modalTitle">Nuevo Contacto</h3>
-                <button class="btn-close close-modal"><i data-lucide="x"></i></button>
+                <button type="button" class="close-modal">&times;</button>
             </div>
-            <form id="contactForm" class="modal-body">
-                <input type="hidden" id="contactId">
-                <div class="input-group">
-                    <label for="contactName">Nombre completo *</label>
-                    <input type="text" id="contactName" placeholder="Ej. Ana Martínez" required>
+            <form id="contactForm">
+                <input type="hidden" id="contactId" />
+                <div class="form-group">
+                    <label for="contactName">Nombre</label>
+                    <input type="text" id="contactName" required />
                 </div>
-                <div class="input-group">
-                    <label for="contactEmail">Correo electrónico *</label>
-                    <input type="email" id="contactEmail" placeholder="ana@ejemplo.com" required>
+                <div class="form-group">
+                    <label for="contactEmail">Correo electrónico</label>
+                    <input type="email" id="contactEmail" required />
                 </div>
-                <div class="input-group">
-                    <label for="contactPhone">Teléfono *</label>
-                    <input type="tel" id="contactPhone" placeholder="+52 844 123 4567" required>
+                <div class="form-group">
+                    <label for="contactPhone">Teléfono</label>
+                    <input type="text" id="contactPhone" required />
                 </div>
-                <div class="form-row">
-                    <div class="input-group">
-                        <label for="contactCategory">Categoría</label>
-                        <select id="contactCategory" class="select-input">
-                            <option value="Trabajo">Trabajo</option>
-                            <option value="Personal">Personal</option>
-                            <option value="Familia">Familia</option>
-                            <option value="Cliente">Cliente</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label for="contactStatus">Estado</label>
-                        <select id="contactStatus" class="select-input">
-                            <option value="Activo">Activo</option>
-                            <option value="Inactivo">Inactivo</option>
-                        </select>
-                    </div>
+                <div class="form-group">
+                    <label for="contactCategory">Categoría</label>
+                    <select id="contactCategory">
+                        <option value="Personal">Personal</option>
+                        <option value="Trabajo">Trabajo</option>
+                        <option value="Cliente">Cliente</option>
+                        <option value="Familia">Familia</option>
+                        <option value="Otro">Otro</option>
+                    </select>
                 </div>
-                <div class="modal-footer">
+                <div class="form-group">
+                    <label for="contactStatus">Estado</label>
+                    <select id="contactStatus">
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
                     <button type="button" class="btn btn-secondary close-modal">Cancelar</button>
-                    <button type="submit" class="btn btn-primary">Guardar Contacto</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL DE CONFIRMACIÓN DE ELIMINACIÓN -->
+    <!-- MODAL CONFIRMAR ELIMINACIÓN -->
     <div id="deleteModal" class="modal-backdrop">
-        <div class="modal-card modal-sm text-center" style="text-align: center;">
-            <div class="icon-warning">
-                <i data-lucide="alert-triangle"></i>
-            </div>
-            <h3>¿Eliminar contacto?</h3>
-            <p>Esta acción no se puede deshacer. Se borrará permanentemente la información del contacto.</p>
-            <div class="modal-footer justify-center" style="justify-content: center; margin-top: 15px;">
-                <button id="cancelDeleteBtn" class="btn btn-secondary">Cancelar</button>
-                <button id="confirmDeleteBtn" class="btn btn-danger">Eliminar</button>
+        <div class="modal-card">
+            <h3>Eliminar contacto</h3>
+            <p>¿Estás seguro de que deseas eliminar este contacto?</p>
+            <div class="modal-actions">
+                <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancelar</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Eliminar</button>
             </div>
         </div>
     </div>
 
-    <!-- NOTIFICACIONES TOAST -->
+    <!-- TOAST -->
     <div id="toast" class="toast">
-        <i data-lucide="check-circle" id="toastIcon"></i>
-        <span id="toastMessage">Operación realizada con éxito</span>
+        <span id="toastMessage"></span>
     </div>
 
-    <!-- Inicializar iconos y vincular app.js -->
-    <script>
-        lucide.createIcons();
-    </script>
     <script src="app.js"></script>
 </body>
 </html>

@@ -5,9 +5,8 @@ const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const { validateRegister, validateLogin } = require('../middleware/validate');
 
-// Registro de Usuario (siempre crea rol 'user' por seguridad)
 router.post('/register', validateRegister, async (req, res, next) => {
-    const { name, email, password } = req.body;
+    const { name, apellido_paterno, apellido_materno, email, password } = req.body;
     try {
         const normalizedEmail = email.trim().toLowerCase();
         const [existing] = await db.query('SELECT id FROM users WHERE email = ?', [normalizedEmail]);
@@ -18,10 +17,12 @@ router.post('/register', validateRegister, async (req, res, next) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
         const defaultRole = 'user';
+        const cleanApellidoPaterno = apellido_paterno.trim();
+        const cleanApellidoMaterno = (apellido_materno || '').trim();
 
         const [result] = await db.query(
-            'INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
-            [name.trim(), normalizedEmail, hashedPassword, defaultRole]
+            'INSERT INTO users (name, apellido_paterno, apellido_materno, email, password, role) VALUES (?, ?, ?, ?, ?, ?)',
+            [name.trim(), cleanApellidoPaterno, cleanApellidoMaterno, normalizedEmail, hashedPassword, defaultRole]
         );
 
         res.status(201).json({

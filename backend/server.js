@@ -1,3 +1,4 @@
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -5,6 +6,7 @@ const path = require('path');
 
 const authRoutes = require('./routes/auth');
 const contactsRoutes = require('./routes/contacts');
+const currencyRoutes = require('./routes/currency');
 
 const app = express();
 
@@ -19,11 +21,14 @@ app.use(express.static(frontendPath));
 // Definición de Rutas API
 app.use('/api/auth', authRoutes);
 app.use('/api/contacts', contactsRoutes);
+app.use('/api/currency', currencyRoutes);
 
 // Ruta principal para servir index.html
 app.get('/', (req, res) => {
     res.sendFile(path.join(frontendPath, 'index.html'));
 });
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 // Middleware para manejo centralizado de errores 404
 app.use((req, res) => {
