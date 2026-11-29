@@ -1,0 +1,10 @@
+{   
+    "version": 2,
+       "installCommand": "npm install --prefix backend",
+    "rewrites": [     
+        {       
+        "source": "/api/(.*)",       
+        "destination": "/backend/server.js"    
+        }   
+    ] 
+}
